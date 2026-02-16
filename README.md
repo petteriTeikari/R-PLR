@@ -1,39 +1,83 @@
-# rPLR
+# R-PLR
 
-Collection of R functions for processing Pupillary Light Reflex (PLR) recordings.
+> R functions for processing pupillary light reflex (PLR) recordings -- artifact removal, feature extraction, and batch analysis.
 
-Available *as it is*, not yet ready as usable package, coming with some glitches still.
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#E8F4FD', 'primaryBorderColor': '#7BA7C9', 'primaryTextColor': '#2C3E50', 'secondaryColor': '#FDF2E9', 'secondaryBorderColor': '#D4A574', 'secondaryTextColor': '#2C3E50', 'tertiaryColor': '#EAFAF1', 'tertiaryBorderColor': '#82C9A1', 'tertiaryTextColor': '#2C3E50', 'lineColor': '#5D6D7E', 'textColor': '#2C3E50', 'background': '#FFFFFF', 'mainBkg': '#E8F4FD', 'nodeBorder': '#7BA7C9', 'clusterBkg': '#F8F9FA', 'clusterBorder': '#BDC3C7', 'fontSize': '14px'}}}%%
+graph LR
+    A[Raw PLR Recording]:::input --> B[Artifact Removal]
+    B --> C[Baseline Correction]
+    C --> D[Feature Extraction]
+    D --> E[Batch Results]:::output
 
-**TODO!** Make a package, and easy to use
+    classDef input fill:#FDF2E9,stroke:#D4A574
+    classDef output fill:#EAFAF1,stroke:#82C9A1
+```
 
-# Quick installation Guide
+## Overview
 
-See the [Prerequisites for R and Github](https://github.com/petteriTeikari/R-PLR/wiki/Prerequisites-for-R-and-Github) if R and Git(hub) are new beasts to you
+R-PLR provides a modular pipeline for cleaning, processing, and analyzing pupillary light reflex recordings. The toolkit handles the full workflow from raw pupillometric data through artifact removal, signal reconstruction, and statistical analysis, with support for batch processing of multi-subject datasets.
 
-## How to start using
+Pupillometry is widely used in neuroscience and ophthalmology to assess autonomic nervous system function and non-visual photoreception. This library automates the tedious preprocessing steps so researchers can focus on their experimental questions.
 
-Go to the folder on your local machine where you want this repository to be placed, and open terminal there (Command propmpt in Windows, Terminal in Linux/[Mac](https://macpaw.com/how-to/use-terminal-on-mac)
+## Key Features
 
-`git clone --recurse-submodules https://github.com/petteriTeikari/R-PLR`
+- **Artifact removal** -- detection and removal of blink artifacts, signal dropouts, and recording noise
+- **Signal reconstruction** -- imputation of missing values and resampling to uniform time bases
+- **Baseline correction** -- normalization relative to pre-stimulus baseline periods
+- **Feature extraction** -- automated extraction of PLR parameters (latency, amplitude, constriction velocity, PIPR)
+- **Statistical analysis** -- group-level density plots, box plots, and averaged PLR traces
+- **EMD decomposition** -- Empirical Mode Decomposition for data augmentation and denoising
+- **Shiny apps** -- interactive web applications for visual inspection and parameter tuning
+- **Batch processing** -- process entire datasets with a single function call
 
-## How to make sure that you have the latest repository
+## Quick Start
 
-Go to the directory on your command window / Git Bash / Git-Cola / etc:
+```bash
+git clone --recurse-submodules https://github.com/petteriTeikari/R-PLR
+```
 
-`git pull`
+Open `clean_and_reconstruct_all_PLR.R` in RStudio to run the full preprocessing pipeline, or explore individual modules:
 
-### Possible error here
+```r
+# Process a single PLR recording
+source("PLR_artifacts/remove_artifacts.R")
+source("PLR_reconstruction/reconstruct_signal.R")
+source("PLR_analysis/extract_features.R")
+```
 
-If you have edited some of your files after your last pull, and you are trying to pull "on top of it" (i.e. replacing the contents of your changes), the Git will stop and warn about a conflict a there is no way to automatically do conflict resolving. You can delete for example that single conflicting file from your *local folder* if you do not care about your own changes and just want the latest version.
+## Project Structure
 
-*Note!* Even an extra space or a line change is considered a change
+```
+R-PLR/
+├── PLR_artifacts/        # Artifact detection and removal
+├── PLR_reconstruction/   # Signal imputation and resampling
+├── PLR_analysis/         # Feature extraction from clean signals
+├── PLR_stats/            # Statistical analysis and group comparisons
+├── PLR_IO/               # Data import/export utilities
+├── PLR_video/            # Video pupillometry support
+├── plot/                 # Visualization functions
+├── config/               # Processing parameter configuration
+├── scripts/              # Batch processing scripts
+├── demos/                # Example workflows
+├── Apps_Shiny/           # Interactive Shiny applications
+├── test_data/            # Sample datasets for testing
+└── documentation/        # Additional documentation
+```
 
-### How-to-update the repo with the submodules (if we would have any)
+## Citation
 
-`git submodule update --recursive --remote`
- 
-# "MODULES"
+If you use this software in your research, please cite:
 
-* [Clean single PLR recordings](https://github.com/petteriTeikari/R-PLR/wiki/Clean-the-recordings-(single-file)), i.e. remove artifacts, resample to same length, impute the missing values, denoise the recordings, and decompose for data augmentation purposes
+```bibtex
+@software{teikari2018rplr,
+  author = {Teikari, Petteri},
+  title  = {{R-PLR}: {R} Functions for Processing Pupillary Light Reflex Recordings},
+  year   = {2018},
+  url    = {https://github.com/petteriTeikari/R-PLR}
+}
+```
 
-* [Statistical analysis for the PLR Recordings](https://github.com/petteriTeikari/R-PLR/wiki/Stat-analysis-for-PLR), i.e. plot your density and box plots, and the averaged PLR traces.
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
